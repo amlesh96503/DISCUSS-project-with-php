@@ -5,17 +5,28 @@
     if (isset($_POST['signup'])) {
         $username = $_POST['username'];
         $email = $_POST['email'];
-        $password =  $_POST['password'];
+        $password = $_POST['password'];
         $address = $_POST['address'];
 
+        // Check if email already exists
+        $check = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $check->bind_param("s", $email);
+        $check->execute();
+        $check->store_result();
 
-        $user = $conn->prepare("insert into `users` (`id`,`username`,`email`,`password`,`address`) values(NULL,'$username','$email','$password','$address');");
+        if ($check->num_rows > 0) {
+            // Email already exists
+            header("location: /discuss/?signup=exists");
+            exit;
+        }
 
+        // Insert new user
+        $user = $conn->prepare("INSERT INTO users (username, email, password, address) VALUES (?, ?, ?, ?)");
+        $user->bind_param("ssss", $username, $email, $password, $address);
         $result = $user->execute();
-        $user_id = $user->insert_id;
 
         if ($result) {
-            // echo "registration complete successfully";
+            $user_id = $conn->insert_id;
             $_SESSION["user"] = ["username" => $username, "email" => $email, "user_id" => $user_id];
             header("location: /discuss");
         } else {
@@ -62,7 +73,7 @@
         } else {
             echo "question not added successfully";
         }
-    } else if(isset($_POST['answer'])) {
+    } else if (isset($_POST['answer'])) {
         $answer = $_POST['answer'];
         $question_id = $_POST['question_id'];
         $user_id = $_SESSION['user']['user_id'];
@@ -77,16 +88,15 @@
         } else {
             echo "answer is not submited ";
         }
-    }else if (isset($_GET['delete'])) {
+    } else if (isset($_GET['delete'])) {
         $qid = $_GET['delete'];
-        $query=$conn->prepare("delete from question where id=$qid");
-        $result=$query->execute();
-        if($result){
-          $uid = $_SESSION['user']['user_id'] ;
+        $query = $conn->prepare("delete from question where id=$qid");
+        $result = $query->execute();
+        if ($result) {
+            $uid = $_SESSION['user']['user_id'];
             header("location: /discuss/?u-id=$uid");
-        }else {
-            echo"Question not deleted";
+        } else {
+            echo "Question not deleted";
         }
-
     }
     ?>
