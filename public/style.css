@@ -1,0 +1,39 @@
+a{
+    color: skyblue !important;
+}
+
+.questions{
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 10px;
+}
+.questions a{
+    text-decoration: none;
+    font-size: 18px;
+    color: #1c7194 !important;
+}
+.questions h4{
+    margin: 0%;
+    padding: 0%;
+}
+.detail h4{
+    font-size: 18px;
+    color: #1c7194 !important;
+    margin-bottom: 15px;
+}
+.detail p{
+    margin-bottom: 15px;
+}
+.main textarea{
+    margin-bottom: 15px;
+}
+.answer-wraper{
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+    padding: 5px;
+}
+
+.myquestion{
+    display: flex;
+    justify-content: space-between;
+}
